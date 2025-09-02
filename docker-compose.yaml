@@ -1,0 +1,18 @@
+version: '3.9'
+
+services:
+  django: #service name
+    build: . # specify Dockerfile location
+    container_name: where_investor-container
+    ports:
+    # host port : container port
+      - "800:8000"
+    volumes:
+    # current project folder : container folder
+      - .:/whereInvestor
+    networks:
+      - home_network
+
+networks:
+  home_network:
+    driver: bridge
